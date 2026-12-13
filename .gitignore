@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# 环境变量与密钥
+.env
+.env.*
+!.env.example
+
+# 运行产物
+traces/
+logs/
+*.log
+
+# 系统文件
+.DS_Store
+
+# 编辑器
+.idea/
+.vscode/
