@@ -28,6 +28,8 @@ uv run python scripts/preflight.py --live   # 一条命令验证环境真能用
 
 `preflight.py --live` 会真发一次 `max_tokens=1` 的请求，跑通说明 Key、网络、模型名三项都对——比第 0 周 Day 1 撞墙强。
 
+**一个坑先说清楚**：DeepSeek 的 `deepseek-flash` / `deepseek-v4-pro` 默认开启思考模式，此时 `temperature` 被固定为 1、传入不报错也不生效。所以 `.env` 里有 `LLM_THINKING=disabled`，第 0–5 周保持关闭；想用 0 温度做确定性测试，这个字段必须有。其他厂商无此字段，留空即可。
+
 ## 日常命令
 
 ```bash

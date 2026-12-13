@@ -79,6 +79,11 @@ def live_call(env: dict[str, str]) -> None:
         "max_tokens": 1,
         "temperature": 0,
     }
+    # DeepSeek 等厂商默认开思考，会把 temperature 固定为 1 且不报错，必须显式关掉
+    thinking = (env.get("LLM_THINKING") or "").strip().lower()
+    if thinking in ("disabled", "enabled"):
+        payload["thinking"] = {"type": thinking}
+
     started = time.perf_counter()
     try:
         r = httpx.post(
@@ -97,6 +102,18 @@ def live_call(env: dict[str, str]) -> None:
             "联网自检",
             f"{latency:.0f}ms, in={usage.get('prompt_tokens')}, out={usage.get('completion_tokens')}",
         )
+        reasoning = usage.get("completion_tokens_details", {}).get("reasoning_tokens") or 0
+        if thinking == "disabled":
+            record(reasoning == 0, "思考模式", "已关闭" if reasoning == 0 else f"仍有 {reasoning} 个思考 token")
+        elif thinking == "enabled":
+            record(True, "思考模式", f"已开启，注意 temperature=0 不生效（本次 {reasoning} 个思考 token）")
+        else:
+            record(
+                reasoning == 0,
+                "思考模式",
+                f"未配置 LLM_THINKING，厂商默认可能开着（本次 {reasoning} 个思考 token）"
+                + ("，temperature=0 会被忽略" if reasoning else ""),
+            )
     except Exception as exc:  # noqa: BLE001 - 自检要吞掉一切，只报结论
         record(False, "联网自检", f"{type(exc).__name__}: {exc}")
 
