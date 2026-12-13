@@ -19,6 +19,15 @@ Agent 全栈开发学习仓库。面向测试背景工程师，每天 30 分钟�
 | 4 | 第 13–16 周 | 评测、可观测与上下文工程 |
 | 5 | 第 17–20 周 | 成本工程、CI、从零复现 |
 
+## 快速开始
+
+```bash
+cd agent-lab
+uv sync --extra dev            # 依赖已锁在 uv.lock
+cp .env.example .env           # 填 LLM_API_KEY / LLM_BASE_URL / LLM_MODEL
+uv run python scripts/preflight.py --live   # 验证 Key、网络、模型名三项都对
+```
+
 ## 目录约定
 
 计划中的代码会按下列结构生长：
